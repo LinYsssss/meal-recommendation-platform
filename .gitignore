@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.log
+*.pid
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+.DS_Store

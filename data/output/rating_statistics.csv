@@ -1,0 +1,7 @@
+﻿metric,value,description
+mean,4.1898,评分均值
+median,5.0,评分中位数
+mode,5.0,评分众数
+std,1.1182,评分标准差
+min,1.0,最低评分
+max,5.0,最高评分

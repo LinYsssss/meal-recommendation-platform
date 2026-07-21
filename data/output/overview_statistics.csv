@@ -1,0 +1,7 @@
+﻿metric,value,description
+rating_count,38384.0,有效评分记录数
+user_count,5130.0,用户数
+meal_count,1685.0,菜品数
+province_count,31.0,覆盖省份数
+avg_rating,4.1898,平均评分
+sparsity,0.995559,用户-菜品矩阵稀疏度

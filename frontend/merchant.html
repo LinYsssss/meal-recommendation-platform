@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>商家 · 经营看板</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+  <div class="topbar" id="topbar"></div>
+  <div class="page">
+    <div class="page-head">
+      <h2 id="merchantTitle">商家经营看板</h2>
+      <p>查看本店菜品表现、订单的省份分布与随时间累计的经营趋势</p>
+    </div>
+
+    <div class="cards" id="merchantCards"></div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-title"><h3>订单省份分布</h3><span>按订单量排序 Top 省份</span></div>
+        <div id="provinceChart" class="chart"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">
+          <h3>经营趋势（按月累计）</h3>
+          <span>
+            <button class="btn-ghost" id="playBtn">▶ 播放累计</button>
+            <button class="btn-ghost" id="allBtn">显示全部</button>
+          </span>
+        </div>
+        <div id="trendChart" class="chart"></div>
+      </div>
+    </div>
+
+    <div class="panel wide">
+      <div class="panel-title"><h3>本店菜品表现</h3><span>订单量 / 均分 / 客单价</span></div>
+      <div class="table-wrap"><table id="mealsTable"></table></div>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/merchant.js"></script>
+</body>
+</html>

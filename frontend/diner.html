@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>订餐人 · 餐饮智能推荐</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+  <div class="topbar" id="topbar"></div>
+  <div class="page">
+    <div class="page-head">
+      <h2>我的智能点餐台</h2>
+      <p>根据你的历史口味，融合协同过滤、内容推荐与深度模型的个性化结果</p>
+    </div>
+
+    <div class="cards" id="dinerCards"></div>
+
+    <div class="panel wide" style="margin-bottom:20px">
+      <div class="panel-title"><h3>我的口味偏好</h3><span>基于历史评分的品类倾向</span></div>
+      <div id="prefTags" class="tags"></div>
+    </div>
+
+    <div class="panel wide" style="margin-bottom:20px">
+      <div class="panel-title"><h3>为你推荐 · 多模型对比</h3><span>混合 / 内容(sklearn) / 深度(PyTorch) / 协同</span></div>
+      <div id="recGrid" class="rec-grid"><div class="loading">加载推荐中…</div></div>
+    </div>
+
+    <div class="panel wide" style="margin-bottom:20px">
+      <div class="panel-title"><h3>菜品搜索</h3><span>按名称 / 品类 / 编号查找</span></div>
+      <div class="toolbar">
+        <input id="searchInput" placeholder="例如：川湘、沙拉、B0040HNZTW" />
+        <button id="searchBtn">搜索</button>
+      </div>
+      <div class="table-wrap"><table id="searchTable"></table></div>
+    </div>
+
+    <div class="panel wide">
+      <div class="panel-title"><h3>我的评分历史</h3><span>最近 50 条</span></div>
+      <div class="table-wrap"><table id="historyTable"></table></div>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/diner.js"></script>
+</body>
+</html>

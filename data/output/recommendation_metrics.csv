@@ -1,0 +1,7 @@
+﻿metric,value
+RMSE,
+MAE,
+Precision@10,0.0
+Recall@10,0.0
+NDCG@10,0.0
+Coverage,0.0214

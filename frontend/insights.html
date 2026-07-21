@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>运营洞察｜电商销售分析与用户画像系统</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="insights">
+  <div class="bg-orb orb-one" aria-hidden="true"></div>
+  <div class="bg-orb orb-two" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="左侧导航栏">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <span class="brand-mark">商</span>
+        <span>
+          <strong>电商销售分析</strong>
+          <small>Sales & User Profile</small>
+        </span>
+      </a>
+      <nav class="side-nav" aria-label="多页面导航">
+        <a href="index.html" data-page-link="home"><span>⌂</span>首页驾驶舱</a>
+        <a href="overview.html" data-page-link="overview"><span>◎</span>项目概览</a>
+        <a href="sales.html" data-page-link="sales"><span>▣</span>销售图谱</a>
+        <a href="profile.html" data-page-link="profile"><span>👥</span>用户画像</a>
+        <a href="insights.html" data-page-link="insights" class="active" aria-current="page"><span>✦</span>运营洞察</a>
+      </nav>
+      <div class="top-actions" aria-label="页面操作">
+        <button id="themeToggle" class="icon-button" type="button" aria-label="切换明暗主题">◐</button>
+        <button id="refreshButton" class="ghost-button" type="button">刷新数据</button>
+      </div>
+    </aside>
+
+    <main id="mainContent" class="page-content" tabindex="-1">
+      <section id="insights" class="page page-active section-shell" data-page-title="运营洞察">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Business Insights</p>
+        <h2>运营洞察</h2>
+        <p>自动汇总销售、品类、城市和用户分层结论，形成可执行的业务建议。</p>
+      </div>
+      <div id="insightGrid" class="insight-grid"></div>
+      <div class="insight-actions reveal" aria-label="运营落地动作">
+        <article>
+          <span>01</span>
+          <strong>重点品类加码</strong>
+          <p>围绕销售贡献高的品类制定组合促销、专题页曝光和爆品补货策略。</p>
+        </article>
+        <article>
+          <span>02</span>
+          <strong>核心城市运营</strong>
+          <p>对高消费城市加强活动投放，对潜力城市通过优惠券和本地化推荐提升转化。</p>
+        </article>
+        <article>
+          <span>03</span>
+          <strong>会员分层触达</strong>
+          <p>高价值用户强化权益维护，潜力用户重点做复购激励，流失风险用户做召回。</p>
+        </article>
+      </div>
+    </section>
+    </main>
+  </div>
+
+  <dialog id="imageDialog" class="image-dialog" aria-label="图表大图预览">
+    <button id="closeDialog" class="dialog-close" type="button" aria-label="关闭大图预览">×</button>
+    <img id="dialogImage" alt="图表大图预览" />
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

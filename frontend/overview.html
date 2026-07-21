@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>项目概览｜电商销售分析与用户画像系统</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="overview">
+  <div class="bg-orb orb-one" aria-hidden="true"></div>
+  <div class="bg-orb orb-two" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="左侧导航栏">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <span class="brand-mark">商</span>
+        <span>
+          <strong>电商销售分析</strong>
+          <small>Sales & User Profile</small>
+        </span>
+      </a>
+      <nav class="side-nav" aria-label="多页面导航">
+        <a href="index.html" data-page-link="home"><span>⌂</span>首页驾驶舱</a>
+        <a href="overview.html" data-page-link="overview" class="active" aria-current="page"><span>◎</span>项目概览</a>
+        <a href="sales.html" data-page-link="sales"><span>▣</span>销售图谱</a>
+        <a href="profile.html" data-page-link="profile"><span>👥</span>用户画像</a>
+        <a href="insights.html" data-page-link="insights"><span>✦</span>运营洞察</a>
+      </nav>
+      <div class="top-actions" aria-label="页面操作">
+        <button id="themeToggle" class="icon-button" type="button" aria-label="切换明暗主题">◐</button>
+        <button id="refreshButton" class="ghost-button" type="button">刷新数据</button>
+      </div>
+    </aside>
+
+    <main id="mainContent" class="page-content" tabindex="-1">
+      <section id="overview" class="page page-active section-shell section-card" data-page-title="项目概览">
+      <div class="overview-hero reveal">
+        <div>
+          <p class="eyebrow">Overview</p>
+          <h2>项目概览</h2>
+          <p>本系统以电商交易明细为数据基础，完成从数据治理、销售分析、用户画像到运营建议的完整闭环，适合项目展示、经营复盘和业务说明。</p>
+        </div>
+        <div class="overview-badges" aria-label="项目能力标签">
+          <span>静态 JSON API</span>
+          <span>交互式图表联动</span>
+          <span>RFM 用户分层</span>
+          <span>系统能力对照</span>
+        </div>
+      </div>
+
+      <div class="overview-grid">
+        <article class="overview-tile reveal">
+          <span class="tile-index">01</span>
+          <div>
+            <p class="eyebrow">Data Foundation</p>
+            <h3>数据基础</h3>
+            <strong>订单、用户、商品、城市统一建模</strong>
+            <p>围绕交易日期、销售金额、购买数量、用户属性、商品类别和城市维度建立分析口径，并派生月份、价格带、年龄段等字段。</p>
+          </div>
+        </article>
+        <article class="overview-tile reveal">
+          <span class="tile-index">02</span>
+          <div>
+            <p class="eyebrow">Sales Analytics</p>
+            <h3>销售分析</h3>
+            <strong>看清规模变化和商品结构</strong>
+            <p>通过月度趋势、品类贡献、热销商品和城市排行定位经营重点，帮助解释销售波动、核心品类和重点区域市场。</p>
+          </div>
+        </article>
+        <article class="overview-tile reveal">
+          <span class="tile-index">03</span>
+          <div>
+            <p class="eyebrow">User Profile</p>
+            <h3>用户画像</h3>
+            <strong>识别高价值用户和差异化客群</strong>
+            <p>结合 RFM 分层和聚类结果，从消费能力、活跃程度、品类偏好和价值贡献等角度解释用户群体特征。</p>
+          </div>
+        </article>
+        <article class="overview-tile reveal">
+          <span class="tile-index">04</span>
+          <div>
+            <p class="eyebrow">Business Value</p>
+            <h3>业务价值</h3>
+            <strong>形成可落地的运营建议</strong>
+            <p>将图表结论转化为商品运营、会员权益、复购激励、城市资源投放和精准营销建议，增强分析结果的应用价值。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="overview-strip reveal" aria-label="系统流程">
+        <span>数据清洗</span>
+        <span>统计分析</span>
+        <span>JSON API</span>
+        <span>交互图表</span>
+        <span>业务洞察</span>
+      </div>
+
+      <div class="requirement-panel reveal" aria-label="系统能力对照">
+        <div class="card-title-row">
+          <div>
+            <p class="card-kicker">System Checklist</p>
+            <h3>系统能力对照</h3>
+          </div>
+          <span class="pill accent">已完成</span>
+        </div>
+        <div class="requirement-grid">
+          <article><strong>数据读取</strong><p><code>data/ecommerce_data.csv</code> 提供交易明细，Python 自动识别常见中文编码。</p></article>
+          <article><strong>数据预处理</strong><p><code>clean_data()</code> 完成去重、类型转换、异常过滤和金额一致性校验。</p></article>
+          <article><strong>分析建模</strong><p>覆盖销售趋势、品类结构、城市排行、人群画像、RFM 分层和聚类客群。</p></article>
+          <article><strong>可视化展示</strong><p>前端读取 <code>outputs/api/*.json</code>，支持筛选联动、指标卡和交互图表。</p></article>
+        </div>
+      </div>
+    </section>
+
+    </main>
+  </div>
+
+  <dialog id="imageDialog" class="image-dialog" aria-label="图表大图预览">
+    <button id="closeDialog" class="dialog-close" type="button" aria-label="关闭大图预览">×</button>
+    <img id="dialogImage" alt="图表大图预览" />
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>登录 · 餐饮平台菜品智能推荐系统</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <h1>餐饮平台菜品智能推荐系统</h1>
+      <p class="sub">大数据处理引擎与实践课程设计 · 请选择身份登录</p>
+
+      <!-- 三类人群入口：订餐人 / 商家 / 管理员 -->
+      <div class="role-tabs">
+        <div class="role-tab active" data-role="diner"><span class="ico">🍽️</span>订餐人</div>
+        <div class="role-tab" data-role="merchant"><span class="ico">🏪</span>商家</div>
+        <div class="role-tab" data-role="admin"><span class="ico">🛠️</span>管理员</div>
+      </div>
+
+      <!-- 订餐人：选择已有用户 -->
+      <div id="field-diner">
+        <div class="field">
+          <label>选择订餐人账号（用户 ID）</label>
+          <select id="dinerSelect"></select>
+        </div>
+      </div>
+
+      <!-- 商家：选择门店 -->
+      <div id="field-merchant" style="display:none">
+        <div class="field">
+          <label>选择商家门店</label>
+          <select id="merchantSelect"></select>
+        </div>
+      </div>
+
+      <!-- 管理员：账号 + 密码 -->
+      <div id="field-admin" style="display:none">
+        <div class="field">
+          <label>管理员账号</label>
+          <input id="adminAccount" value="admin" />
+        </div>
+        <div class="field">
+          <label>密码</label>
+          <input id="adminPassword" type="password" placeholder="演示密码 admin123" />
+        </div>
+      </div>
+
+      <button id="loginBtn" class="btn-primary">登录</button>
+      <div id="loginMsg" class="login-msg"></div>
+      <div class="login-hint">订餐人 / 商家从下拉框选择即可登录；管理员演示账号 admin / admin123</div>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

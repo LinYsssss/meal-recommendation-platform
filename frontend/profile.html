@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>用户画像｜电商销售分析与用户画像系统</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="profile">
+  <div class="bg-orb orb-one" aria-hidden="true"></div>
+  <div class="bg-orb orb-two" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="左侧导航栏">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <span class="brand-mark">商</span>
+        <span>
+          <strong>电商销售分析</strong>
+          <small>Sales & User Profile</small>
+        </span>
+      </a>
+      <nav class="side-nav" aria-label="多页面导航">
+        <a href="index.html" data-page-link="home"><span>⌂</span>首页驾驶舱</a>
+        <a href="overview.html" data-page-link="overview"><span>◎</span>项目概览</a>
+        <a href="sales.html" data-page-link="sales"><span>▣</span>销售图谱</a>
+        <a href="profile.html" data-page-link="profile" class="active" aria-current="page"><span>👥</span>用户画像</a>
+        <a href="insights.html" data-page-link="insights"><span>✦</span>运营洞察</a>
+      </nav>
+      <div class="top-actions" aria-label="页面操作">
+        <button id="themeToggle" class="icon-button" type="button" aria-label="切换明暗主题">◐</button>
+        <button id="refreshButton" class="ghost-button" type="button">刷新数据</button>
+      </div>
+    </aside>
+
+    <main id="mainContent" class="page-content" tabindex="-1">
+      <section id="profile" class="page page-active section-shell section-card" data-page-title="用户画像">
+      <div class="section-heading reveal profile-heading">
+        <p class="eyebrow">User Profile</p>
+        <h2>用户画像</h2>
+        <p>结合消费能力、活跃度、商品偏好和价值贡献，对用户进行分层与群体解释，帮助识别高价值客群和潜力用户。</p>
+      </div>
+      <div class="profile-summary reveal" aria-label="画像分析要点">
+        <article>
+          <span>RFM</span>
+          <strong>用户价值分层</strong>
+          <p>按最近消费、消费频次和消费金额识别高价值、潜力、一般和流失风险用户。</p>
+        </article>
+        <article>
+          <span>Cluster</span>
+          <strong>聚类客群摘要</strong>
+          <p>通过消费金额、购买频次、品类广度等指标解释不同客群的行为特征。</p>
+        </article>
+        <article>
+          <span>Action</span>
+          <strong>营销动作参考</strong>
+          <p>为会员权益、复购激励、品类推荐和精细化运营提供可落地依据。</p>
+        </article>
+      </div>
+      <div class="profile-chart-grid reveal" aria-label="用户画像交互图表">
+        <article class="chart-card">
+          <div class="card-title-row"><h3>RFM 用户数分布</h3><span class="pill">Segments</span></div>
+          <div id="chartRfmSegments" class="chart-box compact"></div>
+        </article>
+        <article class="chart-card">
+          <div class="card-title-row"><h3>RFM 销售贡献</h3><span class="pill accent">Contribution</span></div>
+          <div id="chartRfmContribution" class="chart-box compact"></div>
+        </article>
+        <article class="chart-card chart-card-wide">
+          <div class="card-title-row"><h3>聚类客群特征矩阵</h3><span class="pill">Cluster Profile</span></div>
+          <div id="chartClusterMatrix" class="chart-box matrix-box"></div>
+        </article>
+      </div>
+      <div class="profile-layout">
+        <article class="table-card reveal">
+          <div class="card-title-row">
+            <div>
+              <p class="card-kicker">RFM Segments</p>
+              <h3>用户价值分层</h3>
+            </div>
+            <span id="segmentStatus" class="pill">读取中</span>
+          </div>
+          <div class="table-wrap">
+            <table id="segmentTable">
+              <thead></thead>
+              <tbody><tr><td class="empty-cell">正在加载用户分层数据…</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="table-card reveal">
+          <div class="card-title-row">
+            <div>
+              <p class="card-kicker">Customer Clusters</p>
+              <h3>聚类画像摘要</h3>
+            </div>
+            <span id="clusterStatus" class="pill accent">读取中</span>
+          </div>
+          <div class="table-wrap">
+            <table id="clusterTable">
+              <thead></thead>
+              <tbody><tr><td class="empty-cell">正在加载用户群体数据…</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    </main>
+  </div>
+
+  <dialog id="imageDialog" class="image-dialog" aria-label="图表大图预览">
+    <button id="closeDialog" class="dialog-close" type="button" aria-label="关闭大图预览">×</button>
+    <img id="dialogImage" alt="图表大图预览" />
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

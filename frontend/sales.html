@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>销售图谱｜电商销售分析与用户画像系统</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="sales">
+  <div class="bg-orb orb-one" aria-hidden="true"></div>
+  <div class="bg-orb orb-two" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="左侧导航栏">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <span class="brand-mark">商</span>
+        <span>
+          <strong>电商销售分析</strong>
+          <small>Sales & User Profile</small>
+        </span>
+      </a>
+      <nav class="side-nav" aria-label="多页面导航">
+        <a href="index.html" data-page-link="home"><span>⌂</span>首页驾驶舱</a>
+        <a href="overview.html" data-page-link="overview"><span>◎</span>项目概览</a>
+        <a href="sales.html" data-page-link="sales" class="active" aria-current="page"><span>▣</span>销售图谱</a>
+        <a href="profile.html" data-page-link="profile"><span>👥</span>用户画像</a>
+        <a href="insights.html" data-page-link="insights"><span>✦</span>运营洞察</a>
+      </nav>
+      <div class="top-actions" aria-label="页面操作">
+        <button id="themeToggle" class="icon-button" type="button" aria-label="切换明暗主题">◐</button>
+        <button id="refreshButton" class="ghost-button" type="button">刷新数据</button>
+      </div>
+    </aside>
+
+    <main id="mainContent" class="page-content" tabindex="-1">
+      <section id="sales" class="page page-active section-shell" data-page-title="销售图谱">
+      <div class="section-heading reveal split-heading">
+        <div>
+          <p class="eyebrow">Visual Analytics</p>
+          <h2>销售图谱</h2>
+          <p>围绕电商经营分析场景，提供月份、品类、城市、性别和年龄段多维筛选，并联动关键指标与交互图表。</p>
+        </div>
+        <div class="figure-filter" role="tablist" aria-label="图表分类筛选">
+          <button class="filter-button active" type="button" data-filter="all">全部</button>
+          <button class="filter-button" type="button" data-filter="sales">销售</button>
+          <button class="filter-button" type="button" data-filter="product">商品</button>
+          <button class="filter-button" type="button" data-filter="people">人群</button>
+          <button class="filter-button" type="button" data-filter="profile">画像</button>
+        </div>
+      </div>
+      <section class="interactive-panel reveal" aria-labelledby="interactiveSalesTitle">
+        <div class="card-title-row interactive-title-row">
+          <div>
+            <p class="card-kicker">Interactive Analytics</p>
+            <h3 id="interactiveSalesTitle">多维筛选联动分析</h3>
+          </div>
+          <span class="pill accent">静态 JSON API 驱动</span>
+        </div>
+        <div class="filter-bar" aria-label="销售分析筛选条件">
+          <label>月份<select id="filterMonth" class="select-control"><option>读取中</option></select></label>
+          <label>品类<select id="filterCategory" class="select-control"><option>读取中</option></select></label>
+          <label>城市<select id="filterCity" class="select-control"><option>读取中</option></select></label>
+          <label>性别<select id="filterGender" class="select-control"><option>读取中</option></select></label>
+          <label>年龄段<select id="filterAgeGroup" class="select-control"><option>读取中</option></select></label>
+          <button id="resetFilters" class="ghost-button" type="button">重置筛选</button>
+        </div>
+        <div class="kpi-grid" aria-label="筛选后指标">
+          <article><small>筛选销售额</small><strong id="filteredSales">—</strong></article>
+          <article><small>筛选交易数</small><strong id="filteredRecords">—</strong></article>
+          <article><small>活跃用户数</small><strong id="filteredUsers">—</strong></article>
+          <article><small>筛选销量</small><strong id="filteredQuantity">—</strong></article>
+        </div>
+        <div class="chart-grid" aria-label="交互图表区域">
+          <article class="chart-card chart-card-wide">
+            <div class="card-title-row"><h3>月度销售趋势</h3><span class="pill">点击月份筛选</span></div>
+            <div id="chartMonthlyTrend" class="chart-box"></div>
+          </article>
+          <article class="chart-card">
+            <div class="card-title-row"><h3>品类销售排行</h3><span class="pill">点击品类筛选</span></div>
+            <div id="chartCategoryBar" class="chart-box"></div>
+          </article>
+          <article class="chart-card">
+            <div class="card-title-row"><h3>城市销售排行</h3><span class="pill">点击城市筛选</span></div>
+            <div id="chartCityBar" class="chart-box"></div>
+          </article>
+          <article class="chart-card">
+            <div class="card-title-row"><h3>人群销售占比</h3><span class="pill">性别/年龄段</span></div>
+            <div id="chartPeopleShare" class="chart-box"></div>
+          </article>
+        </div>
+      </section>
+
+      <div class="section-heading report-heading reveal">
+        <p class="eyebrow">Report Figures</p>
+        <h2>报告图表归档</h2>
+        <p>下方图表由 Python/Matplotlib 生成，作为全量数据分析报告的静态归档，可点击放大查看。</p>
+      </div>
+      <div id="figureGrid" class="figure-grid"></div>
+    </section>
+
+    </main>
+  </div>
+
+  <dialog id="imageDialog" class="image-dialog" aria-label="图表大图预览">
+    <button id="closeDialog" class="dialog-close" type="button" aria-label="关闭大图预览">×</button>
+    <img id="dialogImage" alt="图表大图预览" />
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

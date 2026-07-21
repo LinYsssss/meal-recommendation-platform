@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>管理员 · 全局看板</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+  <div class="topbar" id="topbar"></div>
+  <div class="page">
+    <div class="page-head">
+      <h2>平台全局运营看板</h2>
+      <p>全量数据统计、关键特征分析、推荐模型评价对比与随时间累计的趋势</p>
+    </div>
+
+    <div class="cards" id="overviewCards"></div>
+
+    <div class="panel wide" style="margin-bottom:20px">
+      <div class="panel-title">
+        <h3>平台订单随时间累计趋势</h3>
+        <span>
+          <button class="btn-ghost" id="playBtn">▶ 播放累计</button>
+          <button class="btn-ghost" id="allBtn">显示全部</button>
+        </span>
+      </div>
+      <div id="trendChart" class="chart"></div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-title"><h3>评分分布</h3><span>用户满意度结构</span></div>
+        <div id="ratingChart" class="chart"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><h3>品类热度</h3><span>各品类订单量</span></div>
+        <div id="categoryChart" class="chart"></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-title"><h3>购买省份分布</h3><span>Top 省份订单量</span></div>
+        <div id="provinceChart" class="chart"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><h3>关键特征分析</h3><span>众数 / 中位数 / 标准差 + 结论</span></div>
+        <div class="table-wrap"><table id="featureTable"></table></div>
+      </div>
+    </div>
+
+    <div class="panel wide" style="margin-bottom:20px">
+      <div class="panel-title"><h3>推荐模型评价对比</h3><span>覆盖率 / RMSE / MAE / NDCG@10，加亮为选用模型</span></div>
+      <div class="table-wrap"><table id="modelTable"></table></div>
+    </div>
+
+    <div class="panel wide">
+      <div class="panel-title"><h3>热门菜品排行榜</h3><span>综合评分 = 均分 × log(1+评分数)</span></div>
+      <div class="table-wrap"><table id="topMealsTable"></table></div>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

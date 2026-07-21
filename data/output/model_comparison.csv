@@ -1,0 +1,4 @@
+﻿model,Coverage,RMSE,MAE,NDCG@10,R2,is_selected
+sklearn_content_based,0.9988,1.2304,0.8189,0.0063,,False
+pytorch_mf,0.0107,1.0467,0.8238,0.0,,True
+pyspark_als,,1.1899,0.9373,,-0.1024,False
